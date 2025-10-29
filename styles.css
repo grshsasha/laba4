@@ -1,0 +1,233 @@
+/* 1. Загальні стилі та кастомний шрифт */
+:root {
+    --planner-border: 1px solid #333;
+    --main-font: 'Roboto Condensed', sans-serif;
+    --primary-color: #333;
+    --bg-color: #f7f7f7;
+}
+
+body {
+    font-family: var(--main-font);
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+}
+
+/* 2. ГОЛОВНИЙ КОНТЕЙНЕР GRID (Вимога 1) */
+.planner {
+    display: grid;
+    /* Sidebar (1.2fr) та Main Content (3fr) */
+    grid-template-columns: 1.2fr 3fr; 
+    max-width: 1400px;
+    height: 90vh; 
+    margin: 0 auto;
+    border: 3px solid #666; 
+    background-color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    gap: 0; 
+}
+
+/* 3. ЛІВА БІЧНА ПАНЕЛЬ */
+.sidebar {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto; 
+    padding: 0;
+    border-right: var(--planner-border);
+}
+
+.weekly-plan {
+    padding: 10px 15px;
+    border-bottom: var(--planner-border);
+}
+
+.weekly-plan h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.section-box {
+    padding: 5px 15px 5px 15px;
+    border-bottom: var(--planner-border);
+}
+
+.section-box h2 {
+    font-size: 1em;
+    margin: 5px 0;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* 4. Стилі для полів вводу та чекбоксів (Вимоги 3, 4) */
+.task-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.editable-field {
+    border: none;
+    font-family: var(--main-font);
+    background: transparent;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.task-item input[type="text"] {
+    flex-grow: 1;
+    border-top: var(--planner-border); /* Верхня лінія для полів вводу */
+    margin-left: 5px;
+    padding: 3px 0;
+    height: 14px;
+    font-size: 0.9em;
+}
+
+.task-item input[type="text"]:focus {
+    border-bottom: 1px solid #555;
+    border-top: var(--planner-border);
+}
+
+.planner-checkbox {
+    cursor: pointer; /* Клікабельні */
+}
+
+
+/* 5. ПРАВА ОСНОВНА ОБЛАСТЬ (MAIN CONTENT) */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr; 
+}
+
+/* ВЕРХНІЙ РЯДОК */
+.top-header {
+    grid-column: 1 / -1; 
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto; 
+    border-bottom: var(--planner-border);
+}
+
+.week-of, .healthy-habit, .to-do {
+    padding: 10px 10px 0 10px;
+    border-right: var(--planner-border);
+}
+
+.header-input {
+    border-bottom: 1px dashed #666; 
+    padding: 2px 0;
+    margin-bottom: 0;
+    font-weight: 400;
+}
+
+
+/* ДНІ ТИЖНЯ: Позиціонування та стилі */
+.day-plan {
+    border-right: var(--planner-border);
+    border-bottom: var(--planner-border);
+    padding: 10px;
+    position: relative; /* Контекст для абсолютного позиціонування */
+    display: flex;
+    flex-direction: column;
+}
+
+.day-plan h3 {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.9em;
+    margin: 0;
+    /* Ліворуч зверху */
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+/* 💥 Розміщення чекбоксу: ПРАВИЙ ВЕРХНІЙ КУТ */
+.day-plan input[type="checkbox"] {
+    position: absolute; 
+    top: 10px; 
+    right: 10px;
+    margin: 0; 
+    cursor: pointer; 
+    transform: scale(0.9);
+}
+
+/* Розміщення днів у сітці main-content */
+.monday     { grid-row: 2 / 3; grid-column: 1 / 2; }
+.tuesday    { grid-row: 2 / 3; grid-column: 2 / 3; }
+.wednesday  { grid-row: 2 / 3; grid-column: 3 / 4; border-right: none; } 
+.thursday   { grid-row: 3 / 4; grid-column: 1 / 2; border-bottom: none; }
+.friday     { grid-row: 3 / 4; grid-column: 2 / 3; border-bottom: none; }
+
+/* Спеціальний контейнер для SATURDAY/SUNDAY */
+.saturday-sunday-box {
+    grid-row: 3 / 4; grid-column: 3 / 4; 
+    display: grid;
+    grid-template-rows: 1fr 1fr; 
+    border-right: none;
+}
+
+.saturday-sunday-box .day-plan {
+    border-right: none; 
+    border-bottom: none;
+}
+.saturday-sunday-box .saturday {
+    border-bottom: var(--planner-border);
+}
+
+/* 7. АДАПТИВНІСТЬ (Вимога 5) */
+@media (max-width: 900px) {
+    .planner {
+        grid-template-columns: 1fr; 
+        height: auto;
+    }
+    
+    .sidebar {
+        border-right: none;
+        border-bottom: 2px solid #666;
+    }
+    
+    .main-content {
+        /* Зміна на 2 колонки для днів */
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto repeat(3, 1fr); 
+    }
+    
+    .top-header {
+        grid-template-columns: 1fr 1fr; 
+        grid-row: 1;
+    }
+    
+    .week-of { grid-column: 1 / 2; border-bottom: var(--planner-border); }
+    .healthy-habit { grid-column: 2 / 3; border-right: none; border-bottom: var(--planner-border); }
+    .to-do { grid-column: 1 / 2; border-right: var(--planner-border); }
+    .habit-tracker { grid-column: 2 / 3; border-right: none; }
+
+    /* Розміщення днів у новій 2-колонковій сітці */
+    .day-plan {
+        grid-row: auto;
+        grid-column: auto;
+        border-right: var(--planner-border);
+        border-bottom: var(--planner-border);
+    }
+    .monday     { grid-column: 1; grid-row: 2; }
+    .tuesday    { grid-column: 2; grid-row: 2; border-right: none; }
+    .wednesday  { grid-column: 1; grid-row: 3; }
+    .thursday   { grid-column: 2; grid-row: 3; border-right: none; }
+    .friday     { grid-column: 1; grid-row: 4; }
+
+    .saturday-sunday-box {
+        grid-column: 2; grid-row: 4; 
+        border-right: none;
+        border-bottom: var(--planner-border);
+    }
+    
+    .saturday-sunday-box .sunday {
+        border-bottom: none;
+    }
+}

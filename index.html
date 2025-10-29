@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Точний Планер Grid</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="planner">
+        
+        <aside class="sidebar">
+            <header class="weekly-plan">
+                <h1>WEEKLY PLAN</h1>
+            </header>
+            
+            <section class="top-goals section-box">
+                <h2>TOP 3 GOALS</h2>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox" id="g1"><input type="text" class="editable-field" value=""></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox" id="g2"><input type="text" class="editable-field" value=""></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox" id="g3"><input type="text" class="editable-field" value=""></div>
+                </div>
+            </section>
+
+            <section class="everything-else section-box">
+                <h2>EVERYTHING ELSE</h2>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                </div>
+            </section>
+
+            <section class="next-week section-box">
+                <h2>NEXT WEEK</h2>
+                <div class="task-list">
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                    <div class="task-item"><input type="checkbox" class="planner-checkbox"><input type="text" class="editable-field"></div>
+                </div>
+            </section>
+        </aside>
+        
+        <main class="main-content">
+            
+            <div class="top-header">
+                <div class="week-of">
+                    <label>WEEK OF</label>
+                    <input type="text" class="editable-field header-input">
+                </div>
+                <div class="healthy-habit">
+                    <label>HEALTHY HABIT</label>
+                    <input type="text" class="editable-field header-input">
+                </div>
+                <div class="to-do">
+                    <label>TO DO</label>
+                    <input type="text" class="editable-field header-input">
+                </div>
+                <div class="habit-tracker">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="rocked" class="planner-checkbox">
+                        <label for="rocked">ROCKED IT</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="improvement" class="planner-checkbox">
+                        <label for="improvement">ROOM FOR IMPROVEMENT</label>
+                    </div>
+                </div>
+            </div>
+
+            <section class="day-plan monday">
+                <h3>MONDAY</h3><input type="checkbox" class="planner-checkbox">
+            </section>
+            
+            <section class="day-plan tuesday">
+                <h3>TUESDAY</h3><input type="checkbox" class="planner-checkbox">
+            </section>
+            
+            <section class="day-plan wednesday">
+                <h3>WEDNESDAY</h3><input type="checkbox" class="planner-checkbox">
+            </section>
+            
+            <section class="day-plan thursday">
+                <h3>THURSDAY</h3><input type="checkbox" class="planner-checkbox">
+            </section>
+            
+            <section class="day-plan friday">
+                <h3>FRIDAY</h3><input type="checkbox" class="planner-checkbox">
+            </section>
+            
+            <div class="saturday-sunday-box">
+                <section class="day-plan saturday">
+                    <h3>SATURDAY</h3><input type="checkbox" class="planner-checkbox">
+                </section>
+                <section class="day-plan sunday">
+                    <h3>SUNDAY</h3><input type="checkbox" class="planner-checkbox">
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
